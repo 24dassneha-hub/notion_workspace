@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sneha's Notion Workspace</title>
+    <title>Cozy Desktop Workspace</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -17,7 +17,7 @@
             </div>
             <nav class="sidebar-menu">
                 <button class="menu-btn active" data-target="notepad-page">
-                    <i class="fa-solid fa-file-lines"></i> Notepad & Canvas
+                    <i class="fa-solid fa-book-open"></i> Notepad & Canvas
                 </button>
                 <button class="menu-btn" data-target="todo-page">
                     <i class="fa-solid fa-list-check"></i> Notion To-Do
@@ -25,138 +25,190 @@
                 <button class="menu-btn" data-target="focus-page">
                     <i class="fa-solid fa-clock"></i> Focus Timers
                 </button>
-                <button class="menu-btn" data-target="flip-clock-page">
+                <button class="menu-btn" data-target="flip-page">
                     <i class="fa-solid fa-hourglass-start"></i> Flip Clock Focus
                 </button>
             </nav>
 
             <div class="personalization-box">
                 <h3><i class="fa-solid fa-palette"></i> Personalise</h3>
-                
                 <div class="setting-group">
-                    <label>Display Mode</label>
+                    <label>DISPLAY MODE</label>
                     <div class="toggle-buttons">
                         <button id="light-mode-btn" class="active-toggle">Light</button>
                         <button id="dark-mode-btn">Dark</button>
                     </div>
                 </div>
-
                 <div class="setting-group">
-                    <label>Aesthetic Theme</label>
+                    <label>AESTHETIC THEME</label>
                     <select id="theme-select">
-                        <option value="warm">Warm Peach 🍑</option>
-                        <option value="pastel">Pastel Mint 🌿</option>
-                        <option value="lavender">Cozy Lavender 🪻</option>
-                        <option value="cyberpunk">Neon Cyberpunk ⚡</option>
-                        <option value="ocean">Deep Ocean 🌊</option>
+                        <option value="warm">Warm Peach</option>
+                        <option value="pastel">Pastel Mint</option>
+                        <option value="lavender">Cozy Lavender</option>
                     </select>
                 </div>
-
-                <button id="fullscreen-workspace-btn" class="util-btn">
-                    <i class="fa-solid fa-expand"></i> Full Screen Workspace
-                </button>
             </div>
         </aside>
 
-        <main class="main-content book-wrapper">
+        <main class="main-content">
             
             <section id="notepad-page" class="content-page active-page">
-                <div class="page-header">
+                <div class="notebook-top-bar">
                     <div class="mode-toggles">
-                        <button id="write-mode-btn" class="active-mode">Writing Mode</button>
-                        <button id="paint-mode-btn">Paint Mode</button>
+                        <button id="write-mode-btn" class="active-mode"><i class="fa-solid fa-pen-nib"></i> Write</button>
+                        <button id="paint-mode-btn"><i class="fa-solid fa-palette"></i> Draw & Shapes</button>
+                    </div>
+
+                    <div class="pattern-selector">
+                        <label>Paper:</label>
+                        <select id="paper-pattern-select">
+                            <option value="ruled-lines">Ruled Lines</option>
+                            <option value="grid-dots">Grid Dots</option>
+                            <option value="blank-ivory">Blank Ivory</option>
+                        </select>
+                    </div>
+
+                    <div class="notebook-pagination">
+                        <button id="prev-page-btn" class="page-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="page-index-indicator">Page 1 / 1</span>
+                        <button id="next-page-btn" class="page-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button id="add-page-btn" class="action-mini-btn"><i class="fa-solid fa-plus"></i> New Page</button>
                     </div>
                 </div>
                 
-                <div class="fullscreen-workspace">
-                    <textarea id="notepad" placeholder="Start typing your thoughts here... Use this like a scratchpad."></textarea>
-                    
-                    <div id="canvas-container" class="hidden">
-                        <div class="canvas-toolbar">
-                            <label><i class="fa-solid fa-paint-brush"></i> Color:</label>
-                            <input type="color" id="brush-color" value="#e07a5f">
-                            <label><i class="fa-solid fa-sliders"></i> Size:</label>
-                            <input type="range" id="brush-size" min="1" max="20" value="5">
-                            <button id="clear-canvas-btn" class="action-btn-mini"><i class="fa-solid fa-trash"></i> Clear Canvas</button>
+                <div class="notebook-outer-frame">
+                    <div class="notebook-spiral-spine"></div>
+                    <div class="notebook-paper-canvas ruled-lines" id="notebook-paper">
+                        
+                        <textarea id="notepad" placeholder="Write your thoughts here..."></textarea>
+                        
+                        <div id="canvas-container" class="hidden">
+                            <div class="canvas-toolbar">
+                                <div class="tool-group">
+                                    <button class="tool-preset active-tool" data-tool="pen" title="Pen"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="tool-preset" data-tool="brush" title="Brush"><i class="fa-solid fa-paint-brush"></i></button>
+                                    <button class="tool-preset" data-tool="pencil" title="Pencil"><i class="fa-solid fa-pencil"></i></button>
+                                    <button class="tool-preset" data-tool="highlighter" title="Highlighter"><i class="fa-solid fa-highlighter"></i></button>
+                                    <button class="tool-preset" data-tool="eraser" title="Eraser"><i class="fa-solid fa-eraser"></i></button>
+                                </div>
+                                
+                                <div class="tool-group">
+                                    <button class="shape-preset" data-shape="none" title="Free Draw"><i class="fa-solid fa-signature"></i></button>
+                                    <button class="shape-preset" data-shape="box" title="Draw Box"><i class="fa-regular fa-square"></i></button>
+                                    <button class="shape-preset" data-shape="circle" title="Draw Circle"><i class="fa-regular fa-circle"></i></button>
+                                    <button class="shape-preset" data-shape="arrow" title="Draw Arrow"><i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+
+                                <div class="tool-group color-swatch-container">
+                                    <button class="color-dot active-color" style="background: #d9745b;" data-color="#d9745b"></button>
+                                    <button class="color-dot" style="background: #4a3e3d;" data-color="#4a3e3d"></button>
+                                    <button class="color-dot" style="background: #2a9d8f;" data-color="#2a9d8f"></button>
+                                    <button class="color-dot" style="background: #e9c46a;" data-color="#e9c46a"></button>
+                                    <button class="color-dot" style="background: #9370db;" data-color="#9370db"></button>
+                                    <input type="color" id="custom-brush-color" value="#d9745b">
+                                </div>
+
+                                <div class="tool-group slider-container">
+                                    <i class="fa-solid fa-sliders"></i>
+                                    <input type="range" id="brush-size" min="2" max="50" value="6">
+                                </div>
+
+                                <button id="clear-canvas-btn"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+                            </div>
+                            <canvas id="paintCanvas"></canvas>
                         </div>
-                        <canvas id="paintCanvas"></canvas>
+
                     </div>
                 </div>
             </section>
 
             <section id="todo-page" class="content-page">
-                <div class="notion-todo-container">
-                    <h1 class="editable-title" contenteditable="true">✨ My Tasks</h1>
-                    <p class="subtitle">Filter, track, and manage targets interactively.</p>
-                    
-                    <div class="todo-filters">
-                        <button class="filter-btn active-filter" data-filter="all">All Tasks</button>
-                        <button class="filter-btn" data-filter="Work">💼 Work</button>
-                        <button class="filter-btn" data-filter="Personal">🏠 Personal</button>
+                <div class="todo-split-dashboard">
+                    <div class="todo-control-panel">
+                        <h1 class="editable-title" contenteditable="true">✨ Tasks Grid</h1>
+                        <p class="subtitle">Organize and map multi-tier task components.</p>
+                        <div class="todo-input-block">
+                            <label>Task Description</label>
+                            <input type="text" id="todo-input" placeholder="Type main target here...">
+                            <label>Category Space</label>
+                            <select id="todo-category">
+                                <option value="Personal">Personal Task 🏠</option>
+                                <option value="Work">Work Assignment 💼</option>
+                            </select>
+                            <label>Target Deadline Date</label>
+                            <input type="date" id="todo-date">
+                            <button id="add-todo-btn"><i class="fa-solid fa-plus"></i> Create Core Task</button>
+                        </div>
+                        <div class="todo-filters-vertical">
+                            <label>FILTER DASHBOARD</label>
+                            <button class="filter-btn active-filter" data-filter="all">All Tasks</button>
+                            <button class="filter-btn" data-filter="Work">💼 Work Projects</button>
+                            <button class="filter-btn" data-filter="Personal">🏠 Personal Life</button>
+                        </div>
                     </div>
-
-                    <div class="todo-input-row">
-                        <input type="text" id="todo-input" placeholder="Add a new item to list...">
-                        <select id="todo-category">
-                            <option value="Personal">🏠 Personal</option>
-                            <option value="Work">💼 Work</option>
-                        </select>
-                        <input type="date" id="todo-date">
-                        <button id="add-todo-btn"><i class="fa-solid fa-plus"></i></button>
+                    <div class="todo-feed-panel">
+                        <ul id="todo-list"></ul>
                     </div>
-
-                    <ul id="todo-list"></ul>
                 </div>
             </section>
 
             <section id="focus-page" class="content-page">
-                <div class="timers-grid">
-                    <div class="timer-card">
-                        <h3><i class="fa-solid fa-stopwatch"></i> Stopwatch</h3>
-                        <div class="timer-display" id="stopwatch-display">00:00:00</div>
-                        <div class="timer-controls">
-                            <button id="stopwatch-start" class="btn-start">Start</button>
-                            <button id="stopwatch-pause" class="btn-pause">Pause</button>
-                            <button id="stopwatch-reset" class="btn-reset">Reset</button>
+                <div class="timers-dual-grid">
+                    <div class="timer-giant-card">
+                        <div class="card-title-badge"><i class="fa-solid fa-stopwatch"></i> STOPWATCH METRIC</div>
+                        <div class="timer-display-massive" id="stopwatch-display">00:00:00</div>
+                        <div class="timer-controls-row">
+                            <button id="stopwatch-start" class="ctrl-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <button id="stopwatch-pause" class="ctrl-pause-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+                            <button id="stopwatch-reset" class="ctrl-reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
                         </div>
                     </div>
-
-                    <div class="timer-card">
-                        <h3><i class="fa-solid fa-hourglass-half"></i> Countdown</h3>
-                        <div class="timer-display" id="countdown-display">05:00</div>
-                        <div class="countdown-inputs">
-                            <input type="number" id="countdown-min" value="5" min="0">
-                            <input type="number" id="countdown-sec" value="0" min="0" max="59">
+                    <div class="timer-giant-card">
+                        <div class="card-title-badge"><i class="fa-solid fa-hourglass-half"></i> COUNTDOWN INTERVAL</div>
+                        <div class="timer-display-massive" id="countdown-display">05:00</div>
+                        <div class="countdown-config-row">
+                            <div class="input-spinner-group">
+                                <input type="number" id="countdown-min" value="5" min="0" max="99">
+                                <label>MIN</label>
+                            </div>
+                            <span class="spinner-divider">:</span>
+                            <div class="input-spinner-group">
+                                <input type="number" id="countdown-sec" value="0" min="0" max="59">
+                                <label>SEC</label>
+                            </div>
                         </div>
-                        <div class="timer-controls">
-                            <button id="countdown-start" class="btn-start">Start</button>
-                            <button id="countdown-pause" class="btn-pause">Pause</button>
-                            <button id="countdown-reset" class="btn-reset">Reset</button>
+                        <div class="timer-controls-row">
+                            <button id="countdown-start" class="ctrl-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <button id="countdown-pause" class="ctrl-pause-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+                            <button id="countdown-reset" class="ctrl-reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section id="flip-clock-page" class="content-page dark-focus-layout">
-                <div class="flip-clock-wrapper">
+            <section id="flip-page" class="content-page">
+                <div class="fullscreen-flip-clock-wrapper">
                     <h2>Focus Session Live</h2>
-                    <div class="flip-clock-container">
-                        <div class="flip-card" id="hr-card">
-                            <div class="top-half">00</div>
-                            <div class="bottom-half">00</div>
+                    <div class="split-flap-board-container">
+                        <div class="flip-card-slot" id="card-hours">
+                            <div class="card-half-face top-face">00</div>
+                            <div class="card-half-face bottom-face">00</div>
+                            <label class="flap-label">HOURS</label>
                         </div>
-                        <span class="colon">:</span>
-                        <div class="flip-card" id="min-card">
-                            <div class="top-half">00</div>
-                            <div class="bottom-half">00</div>
+                        <span class="flap-spacer-colon">:</span>
+                        <div class="flip-card-slot" id="card-minutes">
+                            <div class="card-half-face top-face">00</div>
+                            <div class="card-half-face bottom-face">00</div>
+                            <label class="flap-label">MINUTES</label>
                         </div>
-                        <span class="colon">:</span>
-                        <div class="flip-card" id="sec-card">
-                            <div class="top-half">00</div>
-                            <div class="bottom-half">00</div>
+                        <span class="flap-spacer-colon">:</span>
+                        <div class="flip-card-slot" id="card-seconds">
+                            <div class="card-half-face top-face">00</div>
+                            <div class="card-half-face bottom-face">00</div>
+                            <label class="flap-label">SECONDS</label>
                         </div>
                     </div>
-                    <p class="clock-tip">Unwind, breathe, and clear your mind.</p>
+                    <p class="motivational-quote">Unwind, breathe, and clear your mind.</p>
                 </div>
             </section>
 

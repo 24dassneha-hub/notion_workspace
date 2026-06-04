@@ -5,13 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sneha's Notion Workspace</title>
     <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome for cute icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <div class="workspace-container">
-        <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <i class="fa-solid fa-rocket logo-icon"></i>
@@ -27,14 +25,16 @@
                 <button class="menu-btn" data-target="focus-page">
                     <i class="fa-solid fa-clock"></i> Focus Timers
                 </button>
+                <button class="menu-btn" data-target="flip-clock-page">
+                    <i class="fa-solid fa-hourglass-start"></i> Flip Clock Focus
+                </button>
             </nav>
 
-            <!-- Personalization Display Settings Box -->
             <div class="personalization-box">
-                <h3><i class="fa-solid fa-palette"></i> Customize</h3>
+                <h3><i class="fa-solid fa-palette"></i> Personalise</h3>
                 
                 <div class="setting-group">
-                    <label>Mode</label>
+                    <label>Display Mode</label>
                     <div class="toggle-buttons">
                         <button id="light-mode-btn" class="active-toggle">Light</button>
                         <button id="dark-mode-btn">Dark</button>
@@ -42,20 +42,24 @@
                 </div>
 
                 <div class="setting-group">
-                    <label>Aesthetic</label>
+                    <label>Aesthetic Theme</label>
                     <select id="theme-select">
-                        <option value="warm">Warm Peach</option>
-                        <option value="pastel">Pastel Mint</option>
-                        <option value="lavender">Cozy Lavender</option>
+                        <option value="warm">Warm Peach 🍑</option>
+                        <option value="pastel">Pastel Mint 🌿</option>
+                        <option value="lavender">Cozy Lavender 🪻</option>
+                        <option value="cyberpunk">Neon Cyberpunk ⚡</option>
+                        <option value="ocean">Deep Ocean 🌊</option>
                     </select>
                 </div>
+
+                <button id="fullscreen-workspace-btn" class="util-btn">
+                    <i class="fa-solid fa-expand"></i> Full Screen Workspace
+                </button>
             </div>
         </aside>
 
-        <!-- MAIN CONTENT AREA -->
-        <main class="main-content">
+        <main class="main-content book-wrapper">
             
-            <!-- PAGE 1: NOTEPAD & CANVAS -->
             <section id="notepad-page" class="content-page active-page">
                 <div class="page-header">
                     <div class="mode-toggles">
@@ -65,26 +69,25 @@
                 </div>
                 
                 <div class="fullscreen-workspace">
-                    <!-- Writing Canvas -->
                     <textarea id="notepad" placeholder="Start typing your thoughts here... Use this like a scratchpad."></textarea>
                     
-                    <!-- Painting Canvas (hidden by default) -->
                     <div id="canvas-container" class="hidden">
                         <div class="canvas-toolbar">
-                            <input type="color" id="brush-color" value="#ff6b6b">
+                            <label><i class="fa-solid fa-paint-brush"></i> Color:</label>
+                            <input type="color" id="brush-color" value="#e07a5f">
+                            <label><i class="fa-solid fa-sliders"></i> Size:</label>
                             <input type="range" id="brush-size" min="1" max="20" value="5">
-                            <button id="clear-canvas-btn"><i class="fa-solid fa-trash"></i> Clear</button>
+                            <button id="clear-canvas-btn" class="action-btn-mini"><i class="fa-solid fa-trash"></i> Clear Canvas</button>
                         </div>
                         <canvas id="paintCanvas"></canvas>
                     </div>
                 </div>
             </section>
 
-            <!-- PAGE 2: NOTION TO-DO -->
             <section id="todo-page" class="content-page">
                 <div class="notion-todo-container">
-                    <h1 class="editable-title" contenteditable="true">✨ My Interactive Tasks</h1>
-                    <p class="subtitle">Drag, filter, and track your daily targets dynamically.</p>
+                    <h1 class="editable-title" contenteditable="true">✨ My Tasks</h1>
+                    <p class="subtitle">Filter, track, and manage targets interactively.</p>
                     
                     <div class="todo-filters">
                         <button class="filter-btn active-filter" data-filter="all">All Tasks</button>
@@ -93,22 +96,19 @@
                     </div>
 
                     <div class="todo-input-row">
-                        <input type="text" id="todo-input" placeholder="Type a new task...">
+                        <input type="text" id="todo-input" placeholder="Add a new item to list...">
                         <select id="todo-category">
                             <option value="Personal">🏠 Personal</option>
                             <option value="Work">💼 Work</option>
                         </select>
                         <input type="date" id="todo-date">
-                        <button id="add-todo-btn"><i class="fa-solid fa-plus"></i> Add</button>
+                        <button id="add-todo-btn"><i class="fa-solid fa-plus"></i></button>
                     </div>
 
-                    <ul id="todo-list">
-                        <!-- Dynamic items will load here with Notion style -->
-                    </ul>
+                    <ul id="todo-list"></ul>
                 </div>
             </section>
 
-            <!-- PAGE 3: FOCUS TIMERS -->
             <section id="focus-page" class="content-page">
                 <div class="timers-grid">
                     <div class="timer-card">
@@ -125,15 +125,38 @@
                         <h3><i class="fa-solid fa-hourglass-half"></i> Countdown</h3>
                         <div class="timer-display" id="countdown-display">05:00</div>
                         <div class="countdown-inputs">
-                            <input type="number" id="countdown-min" value="5" min="0"><span>min</span>
-                            <input type="number" id="countdown-sec" value="0" min="0" max="59"><span>sec</span>
+                            <input type="number" id="countdown-min" value="5" min="0">
+                            <input type="number" id="countdown-sec" value="0" min="0" max="59">
                         </div>
                         <div class="timer-controls">
-                            <button id="countdown-start" class="btn-start">Set & Start</button>
+                            <button id="countdown-start" class="btn-start">Start</button>
                             <button id="countdown-pause" class="btn-pause">Pause</button>
                             <button id="countdown-reset" class="btn-reset">Reset</button>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section id="flip-clock-page" class="content-page dark-focus-layout">
+                <div class="flip-clock-wrapper">
+                    <h2>Focus Session Live</h2>
+                    <div class="flip-clock-container">
+                        <div class="flip-card" id="hr-card">
+                            <div class="top-half">00</div>
+                            <div class="bottom-half">00</div>
+                        </div>
+                        <span class="colon">:</span>
+                        <div class="flip-card" id="min-card">
+                            <div class="top-half">00</div>
+                            <div class="bottom-half">00</div>
+                        </div>
+                        <span class="colon">:</span>
+                        <div class="flip-card" id="sec-card">
+                            <div class="top-half">00</div>
+                            <div class="bottom-half">00</div>
+                        </div>
+                    </div>
+                    <p class="clock-tip">Unwind, breathe, and clear your mind.</p>
                 </div>
             </section>
 

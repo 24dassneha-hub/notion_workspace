@@ -1,138 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="warm" data-mode="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Workspace | Personalised</title>
+    <title>Sneha's Notion Workspace</title>
     <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for cute icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <div class="container mode-writing" id="workspace-container">
-        <!-- Sidebar with new icons -->
+    <div class="workspace-container">
+        <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="avatar">🚀</div>
-                <h3>Workspace</h3>
+                <i class="fa-solid fa-rocket logo-icon"></i>
+                <h2>Workspace</h2>
             </div>
             <nav class="sidebar-menu">
-                <button class="menu-btn active" data-target="notepad-section"><i class="fa-regular fa-file-lines"></i> Notepad & Canvas</button>
-                <button class="menu-btn" data-target="todo-section"><i class="fa-solid fa-list-check"></i> To-Do List</button>
-                <button class="menu-btn" data-target="timer-section"><i class="fa-regular fa-clock"></i> Focus Timers</button>
+                <button class="menu-btn active" data-target="notepad-page">
+                    <i class="fa-solid fa-file-lines"></i> Notepad & Canvas
+                </button>
+                <button class="menu-btn" data-target="todo-page">
+                    <i class="fa-solid fa-list-check"></i> Notion To-Do
+                </button>
+                <button class="menu-btn" data-target="focus-page">
+                    <i class="fa-solid fa-clock"></i> Focus Timers
+                </button>
             </nav>
+
+            <!-- Personalization Display Settings Box -->
+            <div class="personalization-box">
+                <h3><i class="fa-solid fa-palette"></i> Customize</h3>
+                
+                <div class="setting-group">
+                    <label>Mode</label>
+                    <div class="toggle-buttons">
+                        <button id="light-mode-btn" class="active-toggle">Light</button>
+                        <button id="dark-mode-btn">Dark</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label>Aesthetic</label>
+                    <select id="theme-select">
+                        <option value="warm">Warm Peach</option>
+                        <option value="pastel">Pastel Mint</option>
+                        <option value="lavender">Cozy Lavender</option>
+                    </select>
+                </div>
+            </div>
         </aside>
 
-        <!-- Main Content Area with texture -->
+        <!-- MAIN CONTENT AREA -->
         <main class="main-content">
             
-            <!-- NOTEPAD & CANVAS SECTION (Refined) -->
-            <section id="notepad-section" class="content-section active">
-                <div class="section-header">
-                    <div class="section-controls">
-                        <button class="btn btn-secondary active-mode" id="mode-toggle-write">Writing Mode</button>
-                        <button class="btn btn-secondary" id="mode-toggle-paint">Paint Mode</button>
+            <!-- PAGE 1: NOTEPAD & CANVAS -->
+            <section id="notepad-page" class="content-page active-page">
+                <div class="page-header">
+                    <div class="mode-toggles">
+                        <button id="write-mode-btn" class="active-mode">Writing Mode</button>
+                        <button id="paint-mode-btn">Paint Mode</button>
                     </div>
-                    <h2>Notepad & Canvas</h2>
                 </div>
                 
-                <div class="notepad-container">
-                    <!-- FANCY RULED NOTEPAD -->
-                    <div class="ruled-textarea-wrapper">
-                        <textarea id="notepad" placeholder="Start typing your thoughts here... Use this like a scratchpad."></textarea>
-                        <div class="paper-lines"></div>
-                    </div>
+                <div class="fullscreen-workspace">
+                    <!-- Writing Canvas -->
+                    <textarea id="notepad" placeholder="Start typing your thoughts here... Use this like a scratchpad."></textarea>
                     
-                    <!-- FANCY CANVAS WITH RICH TOOLS (image_1.png inspired) -->
-                    <div class="canvas-wrapper">
+                    <!-- Painting Canvas (hidden by default) -->
+                    <div id="canvas-container" class="hidden">
                         <div class="canvas-toolbar">
-                            <div class="toolbar-left">
-                                <div class="color-picker-group">
-                                    <input type="color" id="canvas-color" value="#37352f">
-                                    <div class="preset-colors">
-                                        <button class="color-swatch" style="background-color: #37352f;"></button>
-                                        <button class="color-swatch" style="background-color: #eb5757;"></button>
-                                        <button class="color-swatch" style="background-color: #448361;"></button>
-                                        <button class="color-swatch" style="background-color: #d9730d;"></button>
-                                    </div>
-                                </div>
-                                <select id="canvas-tool" class="btn btn-tertiary">
-                                    <option value="pencil">✏️ Pencil</option>
-                                    <option value="pen">🖊️ Pen</option>
-                                    <option value="watercolor">🖌️ Watercolor</option>
-                                    <option value="brush">🖌️ Brush</option>
-                                    <option value="marker">🖍️ Fine Liner</option>
-                                </select>
-                                <div class="brush-size-group">
-                                    <label for="canvas-size">Size:</label>
-                                    <input type="range" id="canvas-size" min="1" max="50" value="5">
-                                    <span id="size-value">Low</span>
-                                </div>
-                            </div>
-                            <div class="toolbar-right">
-                                <div class="highlighter-group">
-                                    <label><input type="checkbox" id="canvas-highlighter"> Highlighter Mode</label>
-                                    <label><input type="checkbox" id="canvas-grid" checked> Canvas Grid</label>
-                                </div>
-                                <button id="clear-canvas" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Clear</button>
-                            </div>
+                            <input type="color" id="brush-color" value="#ff6b6b">
+                            <input type="range" id="brush-size" min="1" max="20" value="5">
+                            <button id="clear-canvas-btn"><i class="fa-solid fa-trash"></i> Clear</button>
                         </div>
-                        <canvas id="paint-canvas"></canvas>
+                        <canvas id="paintCanvas"></canvas>
                     </div>
                 </div>
             </section>
 
-            <!-- TO-DO LIST SECTION (Enhanced Interactivity) -->
-            <section id="todo-section" class="content-section">
-                <h2>Interactive To-Do</h2>
-                <div class="todo-main-controls">
-                    <div class="todo-category-tabs">
-                        <button class="cat-tab active" data-category="all">All</button>
-                        <button class="cat-tab" data-category="work"><i class="fa-solid fa-briefcase"></i> Work</button>
-                        <button class="cat-tab" data-category="personal"><i class="fa-solid fa-house"></i> Personal</button>
+            <!-- PAGE 2: NOTION TO-DO -->
+            <section id="todo-page" class="content-page">
+                <div class="notion-todo-container">
+                    <h1 class="editable-title" contenteditable="true">✨ My Interactive Tasks</h1>
+                    <p class="subtitle">Drag, filter, and track your daily targets dynamically.</p>
+                    
+                    <div class="todo-filters">
+                        <button class="filter-btn active-filter" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="Work">💼 Work</button>
+                        <button class="filter-btn" data-filter="Personal">🏠 Personal</button>
                     </div>
-                    <div class="todo-add-panel">
-                        <input type="text" id="todo-input" placeholder="Add a new task (e.g., 'Finish project')">
-                        <select id="todo-category-select">
-                            <option value="personal">Personal</option>
-                            <option value="work">Work</option>
+
+                    <div class="todo-input-row">
+                        <input type="text" id="todo-input" placeholder="Type a new task...">
+                        <select id="todo-category">
+                            <option value="Personal">🏠 Personal</option>
+                            <option value="Work">💼 Work</option>
                         </select>
                         <input type="date" id="todo-date">
-                        <button id="add-todo-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Task</button>
+                        <button id="add-todo-btn"><i class="fa-solid fa-plus"></i> Add</button>
                     </div>
+
+                    <ul id="todo-list">
+                        <!-- Dynamic items will load here with Notion style -->
+                    </ul>
                 </div>
-                <ul id="todo-list" class="todo-list">
-                    <!-- Tasks injected here dynamically -->
-                </ul>
             </section>
 
-            <!-- TIMERS SECTION (Refined Visuals) -->
-            <section id="timer-section" class="content-section">
-                <h2>Focus Tools</h2>
+            <!-- PAGE 3: FOCUS TIMERS -->
+            <section id="focus-page" class="content-page">
                 <div class="timers-grid">
-                    <!-- Stopwatch -->
-                    <div class="timer-card active-timer">
+                    <div class="timer-card">
                         <h3><i class="fa-solid fa-stopwatch"></i> Stopwatch</h3>
-                        <div class="timer-display-enhanced" id="stopwatch-display">00:00:00</div>
-                        <div class="timer-controls-fancy">
-                            <button id="stopwatch-start" class="btn btn-success"><i class="fa-solid fa-play"></i> Start</button>
-                            <button id="stopwatch-pause" class="btn btn-warning"><i class="fa-solid fa-pause"></i> Pause</button>
-                            <button id="stopwatch-reset" class="btn btn-danger"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                        <div class="timer-display" id="stopwatch-display">00:00:00</div>
+                        <div class="timer-controls">
+                            <button id="stopwatch-start" class="btn-start">Start</button>
+                            <button id="stopwatch-pause" class="btn-pause">Pause</button>
+                            <button id="stopwatch-reset" class="btn-reset">Reset</button>
                         </div>
                     </div>
 
-                    <!-- Timer -->
-                    <div class="timer-card active-timer">
-                        <h3><i class="fa-regular fa-hourglass-half"></i> Countdown</h3>
-                        <div class="timer-inputs-fancy">
-                            <div class="input-wrap"><input type="number" id="timer-min" min="0" max="99" value="5"><span>min</span></div>
-                            <div class="input-wrap"><input type="number" id="timer-sec" min="0" max="59" value="0"><span>sec</span></div>
+                    <div class="timer-card">
+                        <h3><i class="fa-solid fa-hourglass-half"></i> Countdown</h3>
+                        <div class="timer-display" id="countdown-display">05:00</div>
+                        <div class="countdown-inputs">
+                            <input type="number" id="countdown-min" value="5" min="0"><span>min</span>
+                            <input type="number" id="countdown-sec" value="0" min="0" max="59"><span>sec</span>
                         </div>
-                        <div class="timer-display-enhanced" id="countdown-display">05:00</div>
-                        <div class="timer-controls-fancy">
-                            <button id="timer-start" class="btn btn-primary"><i class="fa-solid fa-hourglass-start"></i> Set & Start</button>
-                            <button id="timer-pause" class="btn btn-warning"><i class="fa-solid fa-pause"></i> Pause</button>
-                            <button id="timer-reset" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Reset</button>
+                        <div class="timer-controls">
+                            <button id="countdown-start" class="btn-start">Set & Start</button>
+                            <button id="countdown-pause" class="btn-pause">Pause</button>
+                            <button id="countdown-reset" class="btn-reset">Reset</button>
                         </div>
                     </div>
                 </div>
